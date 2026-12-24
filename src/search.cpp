@@ -2045,7 +2045,9 @@ void update_all_stats(const Position& pos,
         for (Move move : quietsSearched)
         {
             actualMalus = actualMalus * 922 / 1024;
-            update_quiet_histories(pos, ss, workerThread, move, -actualMalus);
+            update_quiet_histories(pos, ss, workerThread, move,
+                                   type_of(pos.moved_piece(move)) == PAWN ? -actualMalus * 5 / 4
+                                                                          : -actualMalus);
         }
     }
     else
